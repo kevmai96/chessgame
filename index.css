@@ -1,0 +1,142 @@
+:root {
+    --bg: #1c1917;
+    --card: #292524;
+
+    --light-square: #f5e6c8;
+    --dark-square: #8b5e3c;
+
+    --accent: #d97706;
+
+    --text-primary: #f5f5f4;
+    --text-secondary: #a8a29e;
+
+    --border: #3f3f46;
+}
+
+body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 100vh;
+    margin: 0;
+    padding: 1rem;
+}
+
+/* Container */
+.container {
+    background: var(--card);
+    padding: 2rem;
+
+    border-radius: 10px;
+    border: 1px solid var(--border);
+
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+}
+
+/* Title */
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: #facc15;
+    margin-bottom: 1rem;
+}
+
+/* Status */
+#status {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+/* Board */
+.board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto 2rem;
+
+    border: 6px solid #3f2a1d;
+}
+
+/* Squares */
+.square {
+    aspect-ratio: 1 / 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 2.2rem;
+    position: relative;
+}
+
+.light {
+    background-color: var(--light-square);
+}
+
+.dark {
+    background-color: var(--dark-square);
+}
+
+/* Pieces */
+.piece {
+    cursor: pointer;
+}
+
+/* Selected */
+.selected {
+    outline: 3px solid var(--accent);
+}
+
+/* Valid moves */
+.valid-move::after {
+    content: '';
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 25%;
+    height: 25%;
+
+    background-color: rgba(217,119,6,0.6);
+    border-radius: 50%;
+}
+
+/* Button */
+#restart-btn {
+    padding: 0.7rem 1.4rem;
+
+    background: #d97706;
+    color: white;
+
+    border: none;
+    border-radius: 6px;
+
+    cursor: pointer;
+}
+
+#restart-btn:hover {
+    background: #f59e0b;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .square {
+        font-size: 1.6rem;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+}
